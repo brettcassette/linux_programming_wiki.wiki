@@ -15,8 +15,22 @@ To see a very simple example, you can use the `jobs` program to list the jobs co
 ```
 > jobs -l
 
-[1]  + 4378 suspended  irb
+[1]  + 4378 running  irb
 [2]    4458 suspended (tty output)  vim
 ```
 
-The jobs utility shows you the 
+The jobs utility shows you the job ID for the given shell first in brackets. `irb` is job 1 for this terminal, and `vim` is job 2. Each terminal session will separately manage its jobs, and does not have visibility into another terminal's jobs; meaning that job counting will begin at 1 in another terminal window as well.
+
+The next number is the process ID for each process. Process IDs are global entities on the machine, so another terminal with this information could, for instance, kill the job using its process ID.
+
+The "running" and "suspended" keywords describe the status of each job. Seems pretty funny that they have different statuses, considering we started each the same way, right? 
+
+The difference depends on the nature of each program. While IRB stands for `Interactive Ruby` doesn't necessarily need to be interactive in order to be running; perhaps you want it to perform some work while you do something else; `irb` therefore responds to backgrounding by continuing to run in the background.
+
+Vim on the other hand is a text editor that doesn't make much sense to run in the background. Therefore, it responds to backgrounding the same way it responds to suspending--by suspending.
+
+The final piece of information we see in the `jobs` command is the name of each process. `jobs` is just one of several [[job control | Job Control]] commands. For more options, see the references section below.
+
+## References
+
+http://www.cyberciti.biz/faq/unix-linux-jobs-command-examples-usage-syntax/
