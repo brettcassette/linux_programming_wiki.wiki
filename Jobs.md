@@ -33,4 +33,4 @@ The final piece of information we see in the `jobs` command is the name of each 
 
 ## References
 
-http://www.cyberciti.biz/faq/unix-linux-jobs-command-examples-usage-syntax/
+1. http://www.cyberciti.biz/faq/unix-linux-jobs-command-examples-usage-syntax/
