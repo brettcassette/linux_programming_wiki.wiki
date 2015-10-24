@@ -12,8 +12,6 @@ To see a very simple example, you can use the `jobs` program to list the jobs co
 
 > The ampersands in the command above tell the shell to run each command in the background, and return control to the shell that started it. "Backgrounding" a job is not the same as daemonizing it; the process still belongs to the controlling shell, and can be managed using job control utilities in that shell. In contrast, an essential quality of daemons is that they immediately fork off a child and cause the parent process to exit, returning control to the shell in a different way--as though they had immediately quit, although the child process lived on to perform the work.
 
-Hit `CTRL-Z` to suspend the job.
-
 ```
 > jobs -l
 
