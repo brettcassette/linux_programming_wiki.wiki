@@ -79,7 +79,11 @@ The important point here is that both processes have the same PGID. The parent d
 
 Something else you'll notice, when you interrupt the program, the testing parent process will report out its `pid`, `ppid`, and `pgid`. Both its `pid` and `pgid` should be the same as the `pgid` the other processes have been reporting all along. That's because, as the parent all the processes in the group, it was the `process group leader`. The process group leader's `pid` becomes the `pgid` for all the processes in the group, including itself. A new process inherits its parent's `pgid`.
 
-Process groups live on for as long as any member of the group lives on. The process group leader need not be the last standing process in the group. 
+Process groups live on for as long as any member of the group lives on. The process group leader need not be the last standing process in the group.
+
+## What's next?
+
+A [[session | Sessions]] is a group of related `process groups`.
 
 ## References
 
