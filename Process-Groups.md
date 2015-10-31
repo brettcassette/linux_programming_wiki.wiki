@@ -2,7 +2,9 @@ Process groups are, intuitively, groups of related processes. What does it mean 
 
 "Related" processes generally work together on some shared task. A parent process can divide a larger problem into chunks, and fork off children to handle each chunk. 
 
-Whenever a process [[forks | Forking]] off a child process, the child process will be in the same process group as its parent--the process that forked it. Let's see an example. This example is named `process_groups/pgid.rb` in the main repo:
+Whenever a process [[forks | Forking]] off a child process, the child process will be in the same process group as its parent--the process that forked it. Process groups receive a process group ID, or `PGID`. A PGID will be the same type as a PID (a process ID), which on most Linux distributions will be an `int`.
+
+Let's see an example of processes sharing a PGID. This example is named `process_groups/pgid.rb` in the main repo:
 
 ```ruby
 #!/usr/bin/env ruby
