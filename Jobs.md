@@ -21,7 +21,7 @@ To see a very simple example, you can use the `jobs` program to list the jobs co
 
 The jobs utility shows you the job ID for the given shell first in brackets. `irb` is job 1 for this terminal, and `vim` is job 2. Each terminal session will separately manage its jobs, and does not have visibility into another terminal's jobs; meaning that job counting will begin at 1 in another terminal window as well.
 
-The next number is the process ID for each process. Process IDs are global entities on the machine, so another terminal with this information could, for instance, kill the job using its process ID.
+The next number is the process ID for each process. Process IDs are global numbers on the machine, so another terminal with this information could, for instance, kill the job using its process ID.
 
 The "running" and "suspended" keywords describe the status of each job. Seems pretty funny that they have different statuses, considering we started each the same way, right? 
 
