@@ -33,7 +33,7 @@ fork do
     end
   end
 
-  # The parent being tested will also report is PGID
+  # The parent being tested will also report its PGID
   #
   loop do
     sleep 2
@@ -52,10 +52,14 @@ r, _, @pty_pid = PTY.spawn("tail -f #{@logfile}")
 r.each { |line| print line }
 ```
 
+When you run the program, you should see something like:
+
 ```bash
-parent | pid: 15264 | pgid: 15236
-child | pid: 15265 | pgid: 15236
+parent | pgid: 15236
+child | pgid: 15236
 ```
+
+The important point here is that both processes have the same PGID. The parent doing the testing (were we reporting its PGID) would also have the same PGID, since it spawned the children. 
 
 ## References
 
