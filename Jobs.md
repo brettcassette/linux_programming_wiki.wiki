@@ -4,7 +4,7 @@ The term "job" in Linux is totally overloaded. In most formal contexts (ie. if y
 
 Since the simplest process group is a single process, you'll also see descriptions of jobs that list a job as a single process with a controlling terminal. You can manage the jobs of a given controlling terminal using various [[job control | Job Control]] utilities.
 
-To see a very simple example, you can use the `jobs` program to list the jobs controlled by a given terminal session:
+To see a very simple example, you can use the `jobs` program to list the jobs controlled by a given terminal session. First, start some processes and put them in the background.
 
 ```
 > irb & vim &
