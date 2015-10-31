@@ -8,8 +8,11 @@ Whenever a process [[forks | Forking]] off a child process, the child process wi
 #!/usr/bin/env ruby
 
 require "pty"
+require "rake"
 
-@logfile = "/tmp/pids"
+@logfile = "/tmp/pgids"
+
+FileUtils.touch(@logfile)
 
 # Fork off processes to test
 #
@@ -25,7 +28,7 @@ fork do
       sleep 2
 
       File.open(@logfile, "w") do |f|
-        f.puts "child | pid: #{Process.pid} | pgid: #{Process.getpgid(Process.pid)}"
+        f.puts "child | pgid: #{Process.getpgid(Process.pid)}"
       end
     end
   end
@@ -36,7 +39,7 @@ fork do
     sleep 2
 
     File.open(@logfile, "w") do |f|
-      f.puts "parent | pid: #{Process.pid} | pgid: #{Process.getpgid(Process.pid)}"
+      f.puts "parent | pgid: #{Process.getpgid(Process.pid)}"
     end
   end
 end
@@ -44,9 +47,9 @@ end
 # The parent of the tests is still running too; it
 # will tail the logfile so that we can see the results
 #
-PTY.spawn("tail -f #{@logfile}") do |r, _, _|
-  r.each { |line| print line }
-end
+r, _, @pty_pid = PTY.spawn("tail -f #{@logfile}")
+
+r.each { |line| print line }
 ```
 
 ```bash
