@@ -1,0 +1,1 @@
+Processes are instances of executing [[programs | Programs]].
